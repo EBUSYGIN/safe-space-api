@@ -16,7 +16,7 @@ export class NoteController extends BaseController {
     @inject(DITypes.ILog) logger: ILog,
     @inject(DITypes.IConfigService) configService: IConfigService,
     @inject(DITypes.IAuthService) authService: IAuthService,
-    @inject(DITypes.INoteService) private noteService: INoteService, // Replace 'any' with the actual type of your note service
+    @inject(DITypes.INoteService) private noteService: INoteService,
   ) {
     super(logger);
     const authMiddleware = new AuthMiddleware(configService, authService, 'access');
@@ -60,12 +60,11 @@ export class NoteController extends BaseController {
   }
 
   async getNoteById(req: Request, res: Response, _next: NextFunction) {
-    //Check types later
     const noteId = req.params.noteId;
-    if (!req.userId || !noteId) {
+    if (!req.userId || typeof noteId !== 'string' || !noteId) {
       return this.sendError(res, 400, { message: 'Invalid request data' });
     }
-    const note = await this.noteService.getNoteById(noteId as string, req.userId);
+    const note = await this.noteService.getNoteById(noteId, req.userId);
     if (!note) {
       return this.sendError(res, 404, { error: 'Error fetching note' });
     }

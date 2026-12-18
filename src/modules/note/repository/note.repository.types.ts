@@ -1,8 +1,7 @@
-import type { NoteModel } from '../../../generated/prisma/client.js';
-import type { Note } from '../entity/note.entity.js';
+import type { Note, SavedNote } from '../entity/note.entity.js';
 
 export interface INoteRepository {
-  createNote: (note: Note) => Promise<NoteModel | null>;
-  getNoteById: (noteId: string, userId: string) => Promise<NoteModel | null>;
-  getAllNotes: (userId: string) => Promise<NoteModel[] | null>;
+  createNote: (note: Note) => Promise<SavedNote>;
+  getNoteById: (noteId: string, userId: string) => Promise<SavedNote | null>;
+  getAllNotes: (userId: string) => Promise<SavedNote[]>;
 }

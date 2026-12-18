@@ -10,8 +10,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider = "postgresql"
 }
 
 model UserModel {
@@ -26,7 +25,7 @@ model UserModel {
 
 model NoteModel {
   id        String   @id @default(cuid())
-  tags      TagModel[]
+  tags      String[]
   title     String
   content   String
   date      DateTime
@@ -36,9 +35,3 @@ model NoteModel {
   updatedAt DateTime @updatedAt
 }
 
-model TagModel {
-  id     String    @id @default(cuid())
-  name   String
-  noteId String
-  note   NoteModel @relation(fields: [noteId], references: [id], onDelete: Cascade)
-}

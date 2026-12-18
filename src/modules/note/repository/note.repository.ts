@@ -11,10 +11,7 @@ export class NoteRepository implements INoteRepository {
   async createNote(note: Note) {
     const newNote = await this.databaseService.client.noteModel.create({
       data: {
-        content: note.content,
-        title: note.title,
-        date: note.date,
-        userId: note.userId,
+        ...note,
       },
     });
     return newNote;

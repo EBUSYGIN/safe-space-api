@@ -14,22 +14,18 @@ export class NoteService implements INoteService {
   ) {}
 
   async createNote(noteDto: NoteDto, userId: string) {
-    const newNote = new Note(noteDto.content, noteDto.title, new Date(noteDto.date), userId);
-    const savedNote = await this.noteRepository.createNote(newNote);
-    if (!savedNote) {
-      this.logger.error('[Note Service]: error in creating note');
-      return null;
-    }
-    return savedNote;
+    const newNote = new Note(
+      noteDto.content,
+      noteDto.title,
+      new Date(noteDto.date),
+      userId,
+      noteDto.tags,
+    );
+    return this.noteRepository.createNote(newNote);
   }
 
   async getAllNotes(userId: string) {
-    const notes = await this.noteRepository.getAllNotes(userId);
-    if (!notes) {
-      this.logger.error('[Note Service]: error in fetching notes');
-      return null;
-    }
-    return notes;
+    return this.noteRepository.getAllNotes(userId);
   }
 
   async getNoteById(noteId: string, userId: string) {

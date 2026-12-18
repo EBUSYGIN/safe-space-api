@@ -1,5 +1,6 @@
 import type { Express } from 'express';
 import express from 'express';
+import cors from 'cors';
 import type { Server } from 'http';
 import { inject, injectable } from 'inversify';
 import { DITypes } from './DI.types.js';
@@ -39,6 +40,7 @@ export class App {
 
   useParsers() {
     this.app.use(express.json());
+    this.app.use(cors());
   }
 
   async init() {

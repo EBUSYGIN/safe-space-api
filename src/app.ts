@@ -26,7 +26,7 @@ export class App {
     @inject(DITypes.IDatabaseService) private databaseService: DatabaseService,
   ) {
     this.app = express();
-    this.port = Number(this.configService.get('port'));
+    this.port = Number(this.configService.get('PORT') ?? this.configService.get('port') ?? '3000');
   }
 
   useRoutes() {

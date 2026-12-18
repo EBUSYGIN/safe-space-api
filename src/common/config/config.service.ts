@@ -6,7 +6,7 @@ import type { IConfigService } from './config.service.types.js';
 
 @injectable()
 export class ConfigService implements IConfigService {
-  private config: DotenvParseOutput;
+  private config: DotenvParseOutput = {};
 
   constructor(@inject(DITypes.ILog) private logger: ILog) {
     const result = config();
@@ -19,7 +19,7 @@ export class ConfigService implements IConfigService {
   }
 
   get(key: string) {
-    const value = this.config[key];
+    const value = process.env[key] ?? this.config[key];
     if (!value) return null;
     return value;
   }
